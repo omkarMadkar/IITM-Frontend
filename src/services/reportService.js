@@ -1,13 +1,8 @@
-import axios from "axios";
+import api from "../utils/api";
 
 export const downloadReport = async (endpoint, fileName, fileType = "pdf") => {
   try {
-    const token = localStorage.getItem("token");
-
-    const response = await axios.get(`${import.meta.env.VITE_API_URL}${endpoint}`, {
-      headers: {
-        Authorization: `Bearer ${token}`,
-      },
+    const response = await api.get(endpoint, {
       responseType: "blob",
     });
 

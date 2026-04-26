@@ -1,5 +1,5 @@
 import React, { useState, useEffect, use } from "react";
-import axios from "axios";
+import api from "../utils/api";
 import {
   FileText,
   Newspaper,
@@ -46,9 +46,7 @@ const Dashboard = () => {
   useEffect(() => {
     const fetchBooksCount = async () => {
       try {
-        const response = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/books`,
-        );
+        const response = await api.get("/books");
         console.log("Server Response:", response.data); // CHECK THIS IN BROWSER CONSOLE
         if (response.data && response.data.success) {
           setBooksCount(response.data.totalRecords);
@@ -60,9 +58,7 @@ const Dashboard = () => {
 
     const fetchJournalsCount = async () => {
       try {
-        const response = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/periodicals`,
-        );
+        const response = await api.get("/periodicals");
         if (response.data && response.data.success) {
           setJournalsCount(response.data.totalRecords);
         }
@@ -73,9 +69,7 @@ const Dashboard = () => {
 
     const fetchArticlesCount = async () => {
       try {
-        const response = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/abstracts`,
-        );
+        const response = await api.get("/abstracts");
         if (response.data && response.data.success) {
           setArticlesCount(response.data.totalRecords);
         }
@@ -86,9 +80,7 @@ const Dashboard = () => {
 
     const fetchKCMembersCount = async () => {
       try {
-        const response = await axios.get(
-          `${import.meta.env.VITE_API_URL}/api/kcmembers`,
-        );
+        const response = await api.get("/kcmembers");
         if (response.data && response.data.success) {
           setKCMembersCount(response.data.totalRecords);
         }
