@@ -14,14 +14,6 @@ const LoginPage = () => {
     e.preventDefault();
     setLoading(true);
 
-    // TEMPORARY: Bypassing real login for development
-    setTimeout(() => {
-      localStorage.setItem("token", "dummy-token-for-dev");
-      navigate("/");
-      setLoading(false);
-    }, 500);
-    
-    /* 
     try {
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/auth/login`,
@@ -46,7 +38,6 @@ const LoginPage = () => {
     } finally {
       setLoading(false);
     }
-    */
   };
 
   return (
