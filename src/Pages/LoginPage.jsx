@@ -30,11 +30,17 @@ const LoginPage = () => {
         localStorage.setItem("token", data.token);
         navigate("/");
       } else {
-        alert(data.message || "Login failed. Please check your password.");
+        // Detailed error for debugging
+        const errorMsg = data.message || `Error ${response.status}: ${response.statusText}`;
+        alert(`Login failed: ${errorMsg}`);
       }
     } catch (error) {
       console.error("Login Error:", error);
-      alert("Server error. Please try again later.");
+      if (error.message.includes("Failed to fetch")) {
+        alert("Network Error: Could not reach the backend. Check if your API URL is correct and the server is running.");
+      } else {
+        alert(`System Error: ${error.message}`);
+      }
     } finally {
       setLoading(false);
     }
