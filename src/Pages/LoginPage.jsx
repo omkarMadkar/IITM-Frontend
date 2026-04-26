@@ -14,6 +14,14 @@ const LoginPage = () => {
     e.preventDefault();
     setLoading(true);
 
+    // TEMPORARY: Bypassing real login for development
+    setTimeout(() => {
+      localStorage.setItem("token", "dummy-token-for-dev");
+      navigate("/");
+      setLoading(false);
+    }, 500);
+    
+    /* 
     try {
       const response = await fetch(
         `${import.meta.env.VITE_API_URL}/api/auth/login`,
@@ -27,15 +35,9 @@ const LoginPage = () => {
       const data = await response.json();
 
       if (response.ok) {
-        // Check if the status code is 200-299
-        console.log("Login Attempt Successful");
-
         localStorage.setItem("token", data.token);
-
-        // Navigate to the dashboard/home route
         navigate("/");
       } else {
-        // Handle login failure (wrong password, etc.)
         alert(data.message || "Login failed. Please check your password.");
       }
     } catch (error) {
@@ -44,6 +46,7 @@ const LoginPage = () => {
     } finally {
       setLoading(false);
     }
+    */
   };
 
   return (
