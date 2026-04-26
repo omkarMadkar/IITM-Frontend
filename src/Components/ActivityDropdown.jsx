@@ -11,11 +11,12 @@ const ActivityDropdown = () => {
         const res = await api.get("/activitylogs?limit=5");
         setLogs(res.data.data);
       } catch (err) {
-        console.error("Auth error:", err.response.status);
+        console.error("Auth error:", err.response?.status);
       }
     };
     fetchLogs();
   }, []);
+
 
   return (
     <div className="absolute right-0 mt-2 w-80 bg-white border border-gray-100 rounded-xl shadow-xl z-50 overflow-hidden">

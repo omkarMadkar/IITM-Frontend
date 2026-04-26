@@ -31,8 +31,10 @@ const FileUpload = ({ attachmentUrl, onUploadComplete, onRemove }) => {
       });
       
       if (response.data?.success) {
-        // Construct full URL including port 5555
-        const fullUrl = `${import.meta.env.VITE_API_URL}${response.data.fileUrl}`;
+        // Derive root URL from API base URL (remove /api suffix)
+        const apiBase = import.meta.env.VITE_API_BASE_URL;
+        const rootUrl = apiBase.endsWith('/api') ? apiBase.slice(0, -4) : apiBase;
+        const fullUrl = `${rootUrl}${response.data.fileUrl}`;
         onUploadComplete(fullUrl);
       } else {
         setUploadError(response.data?.message || "Upload failed");

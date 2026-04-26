@@ -6,6 +6,7 @@ export const downloadReport = async (endpoint, fileName, fileType = "pdf") => {
       responseType: "blob",
     });
 
+
     const blob = new Blob([response.data], {  
       type:
         fileType === "pdf"

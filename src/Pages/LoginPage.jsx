@@ -27,20 +27,20 @@ const LoginPage = () => {
       const data = await response.json();
 
       if (response.ok) {
+        // Check if the status code is 200-299
+        console.log("Login Attempt Successful");
+
         localStorage.setItem("token", data.token);
+
+        // Navigate to the dashboard/home route
         navigate("/");
       } else {
-        // Detailed error for debugging
-        const errorMsg = data.message || `Error ${response.status}: ${response.statusText}`;
-        alert(`Login failed: ${errorMsg}`);
+        // Handle login failure (wrong password, etc.)
+        alert(data.message || "Login failed. Please check your password.");
       }
     } catch (error) {
       console.error("Login Error:", error);
-      if (error.message.includes("Failed to fetch")) {
-        alert("Network Error: Could not reach the backend. Check if your API URL is correct and the server is running.");
-      } else {
-        alert(`System Error: ${error.message}`);
-      }
+      alert("Server error. Please try again later.");
     } finally {
       setLoading(false);
     }
